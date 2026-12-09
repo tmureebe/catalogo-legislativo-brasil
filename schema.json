@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposição cidadã v1",
+  "type": "object",
+  "required": [
+    "versao",
+    "titulo",
+    "ementa",
+    "autor",
+    "tema",
+    "tipo",
+    "esfera",
+    "situacao"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "versao": {
+      "const": "1",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "titulo": {
+      "maxLength": 180,
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "ementa": {
+      "maxLength": 1500,
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "autor": {
+      "maxLength": 120,
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "tema": {
+      "maxLength": 100,
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "tipo": {
+      "enum": [
+        "Projeto de lei",
+        "Projeto de lei complementar",
+        "Proposta de emenda",
+        "Projeto de resolução",
+        "Outro"
+      ],
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "esfera": {
+      "enum": [
+        "Municipal",
+        "Estadual",
+        "Distrital",
+        "Federal"
+      ],
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "situacao": {
+      "enum": [
+        "Rascunho",
+        "Em consulta",
+        "Concluída",
+        "Arquivada"
+      ],
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  }
+}
