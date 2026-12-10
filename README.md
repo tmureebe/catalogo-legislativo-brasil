@@ -1,6 +1,12 @@
-# Catálogo legislativo Brasil
+# Engenharia Legislativa Aberta
 
-Portal de pesquisa de minutas cidadãs mantidas pelos próprios autores no GitHub. [Abrir o portal](https://tmureebe.github.io/catalogo-legislativo-brasil/) · [Gerador de fichas](https://tmureebe.github.io/catalogo-legislativo-brasil/gerador.html) · [Guia ilustrado de publicação](https://github.com/tmureebe/proposicao-legislativa-template/blob/main/docs/guia.md)
+A Engenharia Legislativa Aberta é uma iniciativa cidadã de elaboração e discussão pública de minutas legislativas. Cada autoria mantém seu texto no próprio repositório. O **Catálogo Legislativo Brasil** é a ferramenta da iniciativa para pesquisar essas proposições e consultar as versões coletadas. [Abrir o portal](https://tmureebe.github.io/catalogo-legislativo-brasil/) · [Gerador de fichas](https://tmureebe.github.io/catalogo-legislativo-brasil/gerador.html) · [Guia ilustrado de publicação](https://github.com/tmureebe/proposicao-legislativa-template/blob/main/docs/guia.md)
+
+## Organização do portal
+
+A página inicial reúne a apresentação da iniciativa, o catálogo, as formas de participação e os princípios editoriais. A [consulta direta](https://tmureebe.github.io/catalogo-legislativo-brasil/#consulta) abre o formulário. O guia conduz a criação da primeira minuta, as issues e pull requests permitem discutir e sugerir alterações, e um fork permite publicar uma redação independente.
+
+Em `site/index.html`, cada ferramenta pode ter sua própria seção ou página com um link na navegação. O catálogo usa `consulta.js` e `portal.js` para consultar o índice, e `gerador.html` oferece o editor de metadados. Ferramentas futuras de análise legislativa, elaboração de emendas, simulação de consequências normativas e acompanhamento parlamentar podem ser acrescentadas com páginas e scripts próprios.
 
 ## Participação e critérios
 
@@ -16,7 +22,7 @@ O coletor lê arquivos pela API, resolve a versão uma vez por repositório e pu
 
 ## Operação e replicação
 
-1. Faça um fork público deste catálogo ou publique o código em seu próprio repositório público, com ramo padrão `main`. Troque as referências ao portal e ao modelo em README e `site/criterios.html` se houver endereços próprios.
+1. Faça um fork público deste catálogo ou publique o código em seu próprio repositório público, com ramo padrão `main`. Se usar endereços próprios, ajuste os links públicos neste README, em `site/index.html` e em `site/criterios.html`.
 2. Em **Settings → Actions → General**, habilite Actions e permita as actions oficiais do GitHub. Em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**.
 3. Na aba **Actions**, habilite os workflows do fork, abra **Atualizar catálogo → Run workflow** e escolha `main`. O job **publicar** fornece o endereço do ambiente `github-pages`. Confira o horário no rodapé e abra o índice JSON.
 4. O workflow testa cada alteração e atualiza o site em pushes para `main`, manualmente e a cada seis horas, no minuto 23 UTC. Usa o token temporário do Actions e permissões de publicação somente no job de deploy. O consumidor do índice não precisa de token.

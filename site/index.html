@@ -1,14 +1,109 @@
 <!doctype html>
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo legislativo Brasil</title>
-<link rel="stylesheet" href="estilo.css">
-<header><div><a href="./">Catálogo legislativo Brasil</a><nav><a href="#consulta">Consultar</a><a href="gerador.html">Gerar ficha</a><a href="https://github.com/tmureebe/proposicao-legislativa-template">Modelo no GitHub</a><a href="criterios.html">Como participar</a></nav></div></header>
-<main><h1>Proposições cidadãs</h1>
-<p class="intro">Consulte propostas legislativas brasileiras e acompanhe cada texto no repositório de quem o publicou.</p>
-<form id="consulta"><label>Pesquisar<input type="search" id="busca" placeholder="Título, ementa ou autoria"></label>
-<div id="filtros"></div><button type="reset">Limpar filtros</button></form>
-<p id="status" role="status">Carregando catálogo…</p><section id="resultados" aria-label="Proposições encontradas"></section>
-<noscript>Ative o JavaScript para pesquisar ou consulte o índice em JSON abaixo.</noscript>
-<footer><span id="data"></span> <a href="catalogo.json">Baixar índice JSON e pendências</a></footer></main>
-<script src="metadados.js"></script><script src="consulta.js"></script><script src="portal.js"></script></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engenharia Legislativa Aberta · Catálogo Legislativo Brasil</title>
+  <meta name="description" content="Crie, discuta e consulte proposições legislativas cidadãs. O Catálogo Legislativo Brasil reúne minutas mantidas em repositórios públicos independentes.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#consulta">Ir para a pesquisa</a>
+  <header class="cabecalho">
+    <div class="largura">
+      <a class="marca" href="./">Engenharia Legislativa Aberta</a>
+      <nav aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#participar">Participar</a>
+        <a href="#principios">Princípios</a>
+        <a href="#fontes">Código-fonte</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="abertura">
+      <div class="largura abertura-grade">
+        <div>
+          <h1>Engenharia <br>Legislativa Aberta</h1>
+          <p class="intro">Uma iniciativa cidadã para escrever, discutir e comparar minutas legislativas em público. Cada autoria mantém o texto e seu histórico no próprio repositório.</p>
+          <a class="botao" href="https://github.com/tmureebe/proposicao-legislativa-template/blob/main/docs/guia.md">Criar uma proposição legislativa <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="esquema">
+          <figcaption>Como uma minuta chega ao catálogo</figcaption>
+          <div class="origem">
+            <strong>Repositório da autoria</strong>
+            <dl><div><dt>texto.md</dt><dd>Texto integral</dd></div>
+            <div><dt>proposicao.json</dt><dd>Ficha da minuta</dd></div></dl>
+          </div>
+          <div class="ligacao">Coleta dos metadados</div>
+          <div class="indice">Catálogo Legislativo Brasil</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="largura conteudo">
+      <section class="modulo" id="catalogo" aria-labelledby="titulo-catalogo">
+        <h2 id="titulo-catalogo">Catálogo Legislativo Brasil</h2>
+        <p>Pesquise as proposições cidadãs e abra o texto integral na versão consultada pelo catálogo.</p>
+        <form id="consulta" role="search" aria-label="Pesquisar proposições">
+          <label>Pesquisar<input type="search" id="busca" placeholder="Título, ementa ou autoria"></label>
+          <div id="filtros"></div>
+          <button type="reset">Limpar filtros</button>
+        </form>
+        <p id="status" role="status">Carregando catálogo…</p>
+        <div id="resultados"></div>
+        <noscript>Ative o JavaScript para pesquisar ou consulte o índice em JSON abaixo.</noscript>
+        <div class="coleta"><span id="data"></span><a href="catalogo.json">Baixar índice JSON e pendências</a></div>
+        <div class="notas">
+          <div><h3>O que entra no catálogo?</h3>
+            <p>A coleta inclui repositórios públicos, inclusive forks, com o tópico <code>proposicao-legislativa-br</code>, uma ficha <code>proposicao.json</code> válida e um <code>texto.md</code> com a minuta na raiz do ramo padrão. Repositórios marcados como modelos ficam fora do índice.</p>
+            <a href="criterios.html">Consultar os critérios de inclusão</a>
+          </div>
+          <div><h3>Da minuta ao protocolo</h3>
+            <p>Uma proposição cidadã é um texto publicado por sua autoria para discussão. A apresentação formal ao Poder Legislativo exige protocolo conforme as regras da casa competente. A inclusão no catálogo, por si só, não inicia tramitação. A autoria e a situação exibidas são autodeclaradas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="modulo" id="participar" aria-labelledby="titulo-participar">
+        <h2 id="titulo-participar">Como participar</h2>
+        <div class="caminhos">
+          <div><h3>Criar uma proposição</h3>
+            <p>Crie um repositório público a partir do modelo, escreva a minuta e preencha sua ficha. Adicione o tópico indicado para participar da coleta.</p>
+            <a href="https://github.com/tmureebe/proposicao-legislativa-template">Abrir o repositório-modelo</a><br>
+            <a href="gerador.html">Usar o gerador de metadados</a>
+          </div>
+          <div><h3>Contribuir com um texto</h3>
+            <p>Abra uma proposição no catálogo. Use <strong>Issues</strong>, quando habilitadas, para discutir um artigo. Para sugerir outra redação, envie uma <strong>pull request</strong>. A autoria decide se incorpora a alteração.</p>
+          </div>
+          <div><h3>Desenvolver uma alternativa</h3>
+            <p>No repositório da proposição, use <strong>Fork</strong> para criar uma cópia vinculada ao original. Edite o texto e a ficha na sua conta. Sua versão pode entrar no catálogo pelos mesmos critérios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="modulo principios" id="principios" aria-labelledby="titulo-principios">
+        <h2 id="titulo-principios">Princípios da iniciativa</h2>
+        <dl>
+          <div><dt>Descentralização</dt><dd>Cada autoria controla seu repositório. Outras pessoas podem operar catálogos a partir das mesmas fontes.</dd></div>
+          <div><dt>Colaboração pública</dt><dd>Discussões, sugestões de redação e versões alternativas ficam abertas à participação.</dd></div>
+          <div><dt>Transparência</dt><dd>As regras de inclusão, o código da coleta e o índice com suas pendências são públicos.</dd></div>
+          <div><dt>Rastreabilidade</dt><dd>Cada entrada remete à versão exata do texto consultado e ao histórico de alterações.</dd></div>
+          <div><dt>Independência editorial</dt><dd>A autoria responde pelo conteúdo. A inclusão segue critérios técnicos e independe de posição política, filiação ou popularidade.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="rodape" id="fontes">
+    <div class="largura"><h2>Códigos-fonte</h2>
+      <nav aria-label="Repositórios do sistema">
+        <a href="https://github.com/tmureebe/catalogo-legislativo-brasil">Portal, coletor e gerador ↗</a>
+        <a href="https://github.com/tmureebe/proposicao-legislativa-template">Modelo e validador de proposições ↗</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="metadados.js"></script>
+  <script src="consulta.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

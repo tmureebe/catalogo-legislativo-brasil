@@ -6,7 +6,7 @@ function elemento(tag, texto) {
 }
 function cartao(p) {
   const el = document.createElement("article");
-  el.append(elemento("small", [p.esfera,p.tipo,p.situacao].join(" · ")), elemento("h2",p.titulo),
+  el.append(elemento("small", [p.esfera,p.tipo,p.situacao].join(" · ")), elemento("h3",p.titulo),
     elemento("p",p.ementa), elemento("p",p.autor+" · "+p.tema+" · "+p.repositorio));
   const nav = document.createElement("nav");
   nav.setAttribute("aria-label", "Acessar " + p.titulo);
