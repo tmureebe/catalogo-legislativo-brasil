@@ -18,43 +18,61 @@
       "const": "1",
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Versão do esquema",
+      "description": "Identifica o formato da ficha. A versão atual já vem selecionada."
     },
     "titulo": {
       "maxLength": 180,
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Título",
+      "description": "Nome da proposta. Use o mesmo título da minuta."
     },
     "ementa": {
       "maxLength": 1500,
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Ementa",
+      "description": "Resumo da medida que a proposta pretende instituir ou alterar.",
+      "x-rows": 4
     },
     "autor": {
       "maxLength": 120,
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Autoria",
+      "description": "Nome público da pessoa ou do grupo proponente."
     },
     "tema": {
       "maxLength": 100,
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Tema",
+      "description": "Assunto principal da proposta, como Educação ou Cultura."
     },
     "tipo": {
       "enum": [
         "Projeto de lei",
         "Projeto de lei complementar",
-        "Proposta de emenda",
+        "Proposta de emenda à Constituição (PEC)",
+        "Projeto de decreto legislativo",
         "Projeto de resolução",
-        "Outro"
+        "Outro",
+        "Proposta de emenda"
       ],
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Tipo de proposição",
+      "description": "Espécie de proposição a que a minuta se destina. Use Outro se nenhuma das opções se aplicar.",
+      "x-aliases": {
+        "Proposta de emenda": "Proposta de emenda à Constituição (PEC)"
+      }
     },
     "esfera": {
       "enum": [
@@ -65,7 +83,9 @@
       ],
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Esfera legislativa",
+      "description": "Âmbito em que a medida se aplica. Distrital corresponde ao Distrito Federal."
     },
     "situacao": {
       "enum": [
@@ -76,7 +96,10 @@
       ],
       "type": "string",
       "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "title": "Situação",
+      "description": "Estágio declarado por quem mantém a minuta, como rascunho ou consulta pública."
     }
-  }
+  },
+  "x-maxBytes": 16384
 }

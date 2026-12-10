@@ -96,6 +96,7 @@ def coletar(get):
 def gerar(get=api, destino=ROOT / "dist"):
     dados = coletar(get)
     shutil.copytree(ROOT / "site", destino, dirs_exist_ok=True)
+    shutil.copyfile(ROOT / "schema.json", destino / "schema.json")
     (destino / "catalogo.json").write_text(json.dumps(dados, ensure_ascii=False), encoding="utf8")
 
 

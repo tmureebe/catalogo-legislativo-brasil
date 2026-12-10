@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerar ficha da proposição · Catálogo legislativo Brasil</title>
+<link rel="stylesheet" href="estilo.css">
+<header><div><a href="./">Catálogo legislativo Brasil</a><nav><a href="criterios.html">Como participar</a></nav></div></header>
+<main class="gerador">
+<h1>Gerar ficha da proposição</h1>
+<p class="intro">Preencha os campos ou importe uma ficha existente. Os dados são processados no seu navegador.</p>
+<form id="ficha" novalidate hidden>
+  <label for="importar">Importar proposicao.json</label>
+  <input id="importar" type="file" accept=".json,application/json">
+  <div id="campos-ficha"></div>
+  <button type="submit">Gerar prévia</button>
+</form>
+<p id="mensagem" role="status">Carregando formulário…</p>
+<section id="saida" hidden aria-labelledby="titulo-previa">
+  <h2 id="titulo-previa">Prévia do arquivo</h2>
+  <label for="previa">proposicao.json</label>
+  <textarea id="previa" readonly rows="10" spellcheck="false"></textarea>
+  <div class="acoes">
+    <button id="copiar" type="button" disabled>Copiar JSON</button>
+    <button id="baixar" type="button" disabled>Baixar proposicao.json</button>
+  </div>
+</section>
+<noscript>Ative o JavaScript para usar o gerador de fichas.</noscript>
+<footer><a href="criterios.html">Como publicar a ficha no seu repositório</a></footer>
+</main>
+<script src="metadados.js"></script><script src="gerador.js"></script>
+</html>

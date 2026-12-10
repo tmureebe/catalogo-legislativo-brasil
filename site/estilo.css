@@ -6,3 +6,14 @@ h1,h2 {font-family:"Source Serif 4",Georgia,serif;line-height:1.15} h1 {margin:4
 form,article {padding:clamp(15px,3vw,28px);border:1px solid #c7d4c9;background:white} form {border-top:4px solid #26735e;margin-top:30px} #filtros {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}
 label {display:grid;gap:4px;font-weight:600} input,select,button {font:inherit;border:1px solid #809b90;border-radius:4px;padding:7px;color:inherit;background:white;min-width:0} select {width:100%} button {cursor:pointer;color:#175847}
 article {margin-bottom:12px;border-left:4px solid #71997c} article h2 {margin:.3em 0} .meta,footer {font-size:.9rem;color:#446055} footer {border-top:1px solid #c7d4c9;padding:22px 0;margin-top:28px} :focus-visible {outline:3px solid #b6590d;outline-offset:2px}
+
+.gerador {max-width:900px}
+.gerador textarea {width:100%;font:inherit;color:inherit;background:white;border:1px solid #809b90;border-radius:4px;padding:7px;resize:vertical}
+.gerador [aria-invalid="true"] {border-color:#a93c19}
+.gerador button:disabled {cursor:default;opacity:.6}
+#campos-ficha {display:grid;gap:16px;margin:20px 0}
+#campos-ficha small {color:#446055}
+#campos-ficha > div {min-width:0}
+#importar {max-width:100%;margin-top:4px}
+#previa {font-family:monospace}
+.acoes {display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
