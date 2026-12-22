@@ -12,7 +12,7 @@ function selecionar(itens, busca, filtros) {
 }
 function destinos(item) {
   const base = "https://github.com/" + item.repositorio.split("/").map(encodeURIComponent).join("/");
-  return {"Texto integral":base+"/blob/"+item.commit+"/texto.md", "Histórico":base+"/commits/"+item.commit+"/texto.md",
+  return {"Abrir repositório":base, "Texto integral":base+"/blob/"+item.commit+"/texto.md", "Histórico":base+"/commits/"+item.commit+"/texto.md",
     "Forks":base+"/forks", "Issues":base+"/issues", "Pull requests":base+"/pulls"};
 }
 if (typeof module !== "undefined") module.exports = {selecionar, destinos, campos};

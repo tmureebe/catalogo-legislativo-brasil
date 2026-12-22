@@ -9,6 +9,7 @@ for (const campo of Object.keys(campos)) {
 conferir(selecionar([p,q],"",{tema:"Cultura",autor:"Bia"}).length === 0,"Interseção");
 conferir(selecionar([p,q],"",{}).length === 2,"Limpar");
 const links = Object.values(destinos(p));
+conferir(destinos(p)["Abrir repositório"] === "https://github.com/ana/acervo", "Repositório da proposição");
 for (const sufixo of ["/blob/"+p.commit+"/texto.md","/commits/"+p.commit+"/texto.md","/forks","/issues","/pulls"]) {
   conferir(links.includes("https://github.com/ana/acervo"+sufixo),sufixo);
 }
